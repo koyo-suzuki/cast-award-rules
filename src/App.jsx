@@ -72,35 +72,55 @@ const rankingNotes = [
 ];
 
 const groupRankingCastNames = [
+  "アザミ",
   "一ノ瀬のあ",
   "雅楽代みい",
-  "恵方まき",
+  "えほうまき",
   "御伽めあ",
+  "おゆまろ",
+  "神八つかさ",
+  "妃月るなち",
+  "虚無",
   "ぎゃるちぃ",
-  "九嬢らいと",
   "こあ",
   "国宝れなち",
-  "最弱のれむ",
   "櫻うる",
   "さばち",
   "式波惡",
-  "樹理穴dis子",
+  "時雨",
+  "しゅり",
+  "皇レイ",
   "瀬戸にゃ",
+  "多部杉るな",
+  "ちかぴ",
   "忠犬堂たろ",
+  "ちゆごんん。",
   "てぃらの",
+  "てるる",
   "ナツナツナツ",
-  "にゃる",
-  "ネコノメ",
+  "七瀬みく",
+  "二狐堂るこ",
+  "ねおん",
   "ネコ屋敷",
   "猫白まりん",
-  "白桃みるあ",
-  "バリン",
+  "音儚麗すや",
+  "野薔薇",
+  "雛乃いちご",
+  "星空すい",
   "星宮きゅあ",
+  "まめる",
+  "まるち",
   "観月ヱミ",
-  "桃川ももな",
+  "みねめろ",
+  "めしあ",
+  "もえちゃん",
   "雪印ふう",
-  "りたぽちゃぴぱお",
+  "夢無みゅう",
+  "らい",
+  "らなてゃ",
+  "リアス",
   "りつ",
+  "竜胆わかな",
   "るいるい",
 ];
 
@@ -480,10 +500,10 @@ function RulesPage() {
             キャスト表彰制度
           </a>
           <span className="hidden sm:inline-flex">
-            <Tag>更新日 2026-06-14</Tag>
+            <Tag>更新日 2026-12-22</Tag>
           </span>
           <span className="sm:hidden">
-            <Tag>6/14更新</Tag>
+            <Tag>12/22更新</Tag>
           </span>
         </div>
       </header>
@@ -503,7 +523,7 @@ function RulesPage() {
               <div className="mb-2 flex items-center justify-between gap-3">
                 <p className="font-bold">{title}</p>
                 <Tag tone={title === "グループ総合ランキング" ? "primary" : "warning"}>
-                  {title === "グループ総合ランキング" ? "TOP30" : "準備中"}
+                  {title === "グループ総合ランキング" ? "TOP50" : "準備中"}
                 </Tag>
               </div>
               <p className="text-sm leading-6 text-slate-600">
