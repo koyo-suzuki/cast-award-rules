@@ -1,12 +1,8 @@
 import {
-  Award,
-  Building2,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
   HelpCircle,
-  Medal,
-  ShieldCheck,
   Trophy,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -38,38 +34,19 @@ const navItems = [
   ["ranking", "ランキング"],
   ["schedule", "スケジュール"],
   ["evaluation", "評価されること"],
-  ["decision", "順位の決め方"],
-  ["awards", "もらえる賞"],
   ["faq", "よくある質問"],
 ];
 
-const periods = {
-  upper: {
-    label: "上半期",
-    range: "1月〜6月",
-    rows: [
-      ["7月の前半", "集計と投票", "売上・出勤・評価の合計を出して、投票を集めます"],
-      ["7月の後半", "順位の決定", "ランキングや特別賞が決まります"],
-      ["8月の前半", "最終チェック", "表彰式に向けて、必要なことを確認します"],
-      ["8月の後半", "表彰式", "上半期の表彰式を開きます"],
-    ],
-  },
-  lower: {
-    label: "下半期",
-    range: "7月〜12月",
-    rows: [
-      ["1月の前半", "集計と投票", "売上・出勤・評価の合計を出して、投票を集めます"],
-      ["1月の後半", "順位の決定", "ランキングや特別賞が決まります"],
-      ["2月の前半", "最終チェック", "表彰式に向けて、必要なことを確認します"],
-      ["2月の後半", "表彰式", "下半期の表彰式を開きます"],
-    ],
-  },
+const schedulePeriod = {
+  label: "下半期",
+  range: "7月〜12月",
+  rows: [
+    ["1月の前半", "集計と投票", "売上・出勤・評価の合計を出して、投票を集めます"],
+    ["1月の後半", "順位の決定", "ランキングや特別賞が決まります"],
+    ["2月の前半", "最終チェック", "表彰式に向けて、必要なことを確認します"],
+    ["2月の後半", "表彰式", "下半期の表彰式を開きます"],
+  ],
 };
-
-const rankingNotes = [
-  ["グループ総合ランキング", "半期の合計ポイントで順位を出します。このページで見られるように準備中です。"],
-  ["店舗別ランキング", "メインのお店を基準に出します。ほかのお店に出勤した分も合わせて計算します。"],
-];
 
 const groupRankingCastNames = [
   "アザミ",
@@ -139,63 +116,16 @@ const evaluationNotes = [
   ["投票", "みんなの投票も評価に入ります。投票は、キャストとバックヤードのスタッフも対象です。"],
 ];
 
-const decisionRows = [
-  ["グループ総合・店舗別ランキング", "合計ポイント", "出勤日数"],
-  ["皆勤賞", "皆勤条件", "出勤日数"],
-  ["アプリ賞", "アプリDL数", "推し登録数"],
-  ["UGC賞", "口コミ・投稿数", "Google口コミ数"],
-  ["TikTok賞", "採用本数", "申請本数"],
-];
-
-const eligibilityNote = "契約終了が決まっている、または契約が即時終了した場合は受賞対象外となり、次点の人が繰り上げになります。";
-
-const awardSections = [
-  {
-    title: "グループ総合ランキング",
-    icon: Trophy,
-    rows: [
-      ["1位", "賞金100万円", "オーナーズチケット4枚、トロフィー、賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["2位", "賞金20万円", "オーナーズチケット2枚、トロフィー、賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["3位", "賞金10万円", "オーナーズチケット1枚、トロフィー、賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["4位", "賞金5万円", "トロフィー、賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["5位", "賞金3万円", "トロフィー、賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["6位", "25,000ローズ", "賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["7位", "20,000ローズ", "賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["8位", "15,000ローズ", "賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["9位", "10,000ローズ", "賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-      ["10位", "5,000ローズ", "賞状、映像、ロズリン特集、屋外広告（ドンキなど）"],
-    ],
-  },
-  {
-    title: "店舗別ランキング",
-    icon: Building2,
-    rows: [
-      ["1位", "25,000ローズ", "トロフィー、賞状、映像、ロズリン特集、メディア掲載"],
-      ["2位", "20,000ローズ", "賞状、映像、ロズリン特集、メディア掲載"],
-      ["3位", "15,000ローズ", "賞状、映像、ロズリン特集、メディア掲載"],
-      ["4位", "10,000ローズ", "賞状、映像、ロズリン特集、メディア掲載"],
-      ["5位", "5,000ローズ", "賞状、映像、ロズリン特集、メディア掲載"],
-    ],
-  },
-  {
-    title: "特別賞",
-    icon: Medal,
-    rows: [
-      ["皆勤賞", "賞金10万円", "皆勤の条件を満たした人の中で、出勤した日数が一番多い人"],
-      ["アプリ賞", "賞金5万円", "アプリのダウンロード数。同じ数のときは推し登録の数で決めます"],
-      ["UGC賞", "賞金5万円", "対象の口コミ・投稿の数。同じ数のときはGoogle口コミの数で決めます"],
-      ["TikTok賞", "賞金5万円", "採用された本数。同じ数のときはフォーム申請の本数で決めます"],
-    ],
-  },
-];
-
 const faqRows = [
-  ["同じポイントの人が何人かいたら？", "賞ごとに決めている「同点のときに見るところ」で順位や受賞者を決めます。"],
-  ["オーナーズチケットって何？", "グループ総合ランキングの1〜3位の人がもらえるチケットです。10枚集めると、自分のお店をオープンできる権利にチャレンジできます。ただし、必ず運営の審査があるので、10枚集めたら無条件にオープンできるわけではありません。"],
-  ["今のランキングは見られる？", "グループ総合ランキングと店舗別ランキングをこのページで見られるように準備中です。できあがったらここで見られるようにします。"],
-  ["店舗別ランキングはどう計算するの？", "メインのお店を基準にして、ほかのお店に出勤した分も合わせて計算します。"],
+  [
+    "今のランキングは見られる？",
+    "グループ総合ランキングのTOP50（50音順）を、このページの「今のランキング」に掲載しています。売上・勤怠のみ反映しているため、投票・貢献度の反映後に順位が変わる可能性があります。",
+  ],
   ["ポイントがマイナスになることはある？", "あります。減点で合計がマイナスになっても、その数字がそのまま最終ポイントになります。"],
-  ["いくつも賞をもらえる？", "もらえます。1人で複数の賞を受け取ってOKです。"],
+  [
+    "契約終了が決まっている場合はどうなる？",
+    "契約終了が決まっている、または契約が即時終了した場合は受賞対象外となり、次点の人が繰り上げになります。",
+  ],
 ];
 
 function Tag({ children, tone = "default" }) {
@@ -328,40 +258,13 @@ function DenseTable({ headers, rows, getTone, mobileHeaders = headers }) {
 
 function CastNameList({ names }) {
   return (
-    <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm font-bold text-slate-950 sm:grid-cols-3">
+    <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm font-bold text-slate-950 sm:grid-cols-3 md:grid-cols-4">
       {names.map((name) => (
         <p key={name} className="min-w-0 border-b border-slate-100 pb-2 leading-5">
           {name}
         </p>
       ))}
     </div>
-  );
-}
-
-function MobileAwardSection({ section }) {
-  const Icon = section.icon;
-
-  return (
-    <details className="rounded-lg border border-slate-200 bg-white" open={section.title === "グループ総合ランキング"}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4">
-        <span className="flex items-center gap-2 text-sm font-bold">
-          <Icon className="h-4 w-4 text-teal-800" aria-hidden="true" />
-          {section.title}
-        </span>
-        <ChevronDown className="h-4 w-4 text-slate-500" aria-hidden="true" />
-      </summary>
-      <div className="grid gap-2 border-t border-slate-200 p-3">
-        {section.rows.map(([rank, reward, detail]) => (
-          <div key={`${section.title}-${rank}`} className="rounded border border-slate-200 bg-slate-50 p-3">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <Tag tone="warning">{rank}</Tag>
-              <p className="text-sm font-bold text-slate-950">{reward}</p>
-            </div>
-            <p className="text-xs leading-5 text-slate-600">{detail}</p>
-          </div>
-        ))}
-      </div>
-    </details>
   );
 }
 
@@ -488,9 +391,6 @@ function AuthGate({ children }) {
 }
 
 function RulesPage() {
-  const [period, setPeriod] = useState("upper");
-  const activePeriod = periods[period];
-
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
@@ -500,10 +400,10 @@ function RulesPage() {
             キャスト表彰制度
           </a>
           <span className="hidden sm:inline-flex">
-            <Tag>更新日 2026-12-22</Tag>
+            <Tag>更新日 2026-12-23</Tag>
           </span>
           <span className="sm:hidden">
-            <Tag>12/22更新</Tag>
+            <Tag>12/23更新</Tag>
           </span>
         </div>
       </header>
@@ -517,50 +417,27 @@ function RulesPage() {
           label="Ranking"
           title="今のランキング"
         />
-        <div className="grid gap-3 md:grid-cols-2">
-          {rankingNotes.map(([title, body]) => (
-            <div key={title} className="rounded-lg border border-slate-200 bg-white p-4">
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <p className="font-bold">{title}</p>
-                <Tag tone={title === "グループ総合ランキング" ? "primary" : "warning"}>
-                  {title === "グループ総合ランキング" ? "TOP50" : "準備中"}
-                </Tag>
-              </div>
-              <p className="text-sm leading-6 text-slate-600">
-                {title === "グループ総合ランキング"
-                  ? "50音順/売上・勤怠のみ反映、投票・貢献度反映の後、順位が変わる可能性があります。"
-                  : body}
-              </p>
-              {title === "グループ総合ランキング" ? <CastNameList names={groupRankingCastNames} /> : null}
-            </div>
-          ))}
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <p className="font-bold">グループ総合ランキング</p>
+            <Tag tone="primary">TOP50</Tag>
+          </div>
+          <p className="text-sm leading-6 text-slate-600">
+            50音順/売上・勤怠のみ反映、投票・貢献度反映の後、順位が変わる可能性があります。
+          </p>
+          <CastNameList names={groupRankingCastNames} />
         </div>
 
         <SectionTitle id="schedule" icon={CalendarDays} label="Schedule" title="対象期間とスケジュール" />
         <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 pb-3 sm:mb-4 sm:pb-4">
             <p className="text-sm font-bold text-slate-800">
-              {activePeriod.label} <span className="text-slate-500">/ {activePeriod.range}</span>
+              {schedulePeriod.label} <span className="text-slate-500">/ {schedulePeriod.range}</span>
             </p>
-            <div className="flex shrink-0 gap-2">
-              {Object.entries(periods).map(([key, item]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={cn(
-                    "h-9 rounded border px-3 text-sm font-bold",
-                    period === key ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
-                  )}
-                  onClick={() => setPeriod(key)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
           </div>
-          <MobileScheduleList rows={activePeriod.rows} />
+          <MobileScheduleList rows={schedulePeriod.rows} />
           <div className="hidden sm:block">
-            <DenseTable headers={["時期", "内容", "くわしく"]} rows={activePeriod.rows} />
+            <DenseTable headers={["時期", "内容", "くわしく"]} rows={schedulePeriod.rows} />
           </div>
         </div>
 
@@ -589,51 +466,6 @@ function RulesPage() {
               ))}
             </div>
           </div>
-        </div>
-
-        <SectionTitle
-          id="decision"
-          icon={ShieldCheck}
-          label="Decision"
-          title="順位の決め方"
-        />
-        <DenseTable headers={["賞", "評価基準", "同点時"]} rows={decisionRows} />
-        <div className="mt-3 rounded-lg border border-slate-200 bg-white p-4 text-sm font-semibold leading-6 text-slate-700">
-          {eligibilityNote}
-        </div>
-
-        <SectionTitle
-          id="awards"
-          icon={Award}
-          label="Awards"
-          title="もらえる賞"
-        />
-        <div className="grid gap-3 sm:hidden">
-          {awardSections.map((section) => (
-            <MobileAwardSection key={section.title} section={section} />
-          ))}
-        </div>
-
-        <div className="hidden gap-4 sm:grid">
-          {awardSections.map((section) => {
-            const Icon = section.icon;
-            return (
-              <div key={section.title}>
-                <div className="mb-2 flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-teal-800" aria-hidden="true" />
-                  <h3 className="text-sm font-bold text-slate-800">{section.title}</h3>
-                </div>
-                <DenseTable headers={["順位・賞", "内容", "特典"]} rows={section.rows} />
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-4 rounded-lg border border-teal-200 bg-teal-50 p-4">
-          <p className="text-sm font-bold text-teal-900">オーナーズチケットについて</p>
-          <p className="mt-1 text-sm leading-6 text-teal-900">
-            グループ総合ランキングの1〜3位の人がもらえるチケットです。10枚集めると、自分のお店をオープンできる権利にチャレンジできます。ただし、必ず運営の審査があるので、10枚集めたら無条件でオープンできるわけではありません。
-          </p>
         </div>
 
         <SectionTitle id="faq" icon={HelpCircle} label="FAQ" title="よくある質問" />
